@@ -1,4 +1,3 @@
-<!-- ===================== PARTE 1 / HEAD + ESTILOS ===================== -->
 <!doctype html>
 <html lang="es-AR">
 <head>
@@ -10,12 +9,18 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Dra. Andrea Parisi | Depilacion laser medica | Rosario" />
   <meta property="og:description" content="Depilacion laser medica en Rosario. Turnos y consultas por WhatsApp." />
+  <meta property="og:image" content="https://iili.io/qdzHrhv.jpg" />
   <meta property="og:type" content="website" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dra. Andrea Parisi | Depilacion laser medica | Rosario" />
+  <meta name="twitter:description" content="Depilacion laser medica en Rosario. Turnos y consultas por WhatsApp." />
+  <meta name="twitter:image" content="https://iili.io/qdzHrhv.jpg" />
 
   <style>
     :root{
       --bg:#0b0c10;
-      --card:#121420;
       --text:#eef1ff;
       --muted:#b9c0da;
       --line:rgba(255,255,255,.10);
@@ -27,18 +32,21 @@
       --pad:18px;
     }
     *{box-sizing:border-box}
+    html,body{height:100%}
     body{
       margin:0;
-      font-family:system-ui,Arial,sans-serif;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       background:
         radial-gradient(900px 520px at 18% 8%, rgba(122,167,255,.18), transparent 60%),
         radial-gradient(880px 520px at 82% 16%, rgba(134,247,208,.14), transparent 60%),
+        radial-gradient(1100px 720px at 50% 92%, rgba(255,107,138,.08), transparent 62%),
         var(--bg);
       color:var(--text);
       overflow-x:hidden;
     }
-    a{text-decoration:none;color:inherit}
+    a{color:inherit;text-decoration:none}
     .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
     .topbar{
       position:sticky;top:0;z-index:40;
       backdrop-filter:blur(14px);
@@ -46,48 +54,152 @@
       border-bottom:1px solid var(--line);
     }
     .topbar-inner{
-      height:70px;
+      height:72px;
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:12px;
     }
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{
-      width:40px;height:40px;border-radius:14px;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
+
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-logo{
+      width:44px;height:44px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      overflow:hidden;
+      flex:0 0 auto;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
     }
-    .brand-title{font-weight:800;font-size:15px}
-    .brand-sub{font-size:12px;color:var(--muted)}
+    .brand-logo img{
+      width:100%;height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .brand-text{min-width:0}
+    .brand-title{
+      font-weight:900;
+      font-size:15px;
+      line-height:1.1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:56vw;
+    }
+    .brand-sub{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:56vw;
+    }
+
     .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
       padding:12px 14px;
       border-radius:14px;
       border:1px solid rgba(255,255,255,.12);
       background:rgba(255,255,255,.04);
-      font-weight:700;
+      color:var(--text);
+      font-weight:800;
       font-size:13px;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
     }
+    .btn:hover{background:rgba(255,255,255,.06)}
     .btn-primary{
       border-color:rgba(134,247,208,.35);
-      background:linear-gradient(135deg, rgba(134,247,208,.18), rgba(122,167,255,.18));
+      background:linear-gradient(135deg, rgba(134,247,208,.16), rgba(122,167,255,.14));
     }
-    .hero{padding:40px 0}
+    .btn-primary:hover{
+      background:linear-gradient(135deg, rgba(134,247,208,.22), rgba(122,167,255,.18));
+    }
+
+    .hero{padding:46px 0 18px}
     .hero-card{
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.12);
+      position:relative;
+      overflow:hidden;
       border-radius:var(--r);
-      padding:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
       box-shadow:var(--shadow);
+      min-height:340px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:14px;
+      align-items:stretch;
     }
-    .hero-title{font-size:32px;font-weight:900;margin:0 0 12px}
-    .hero-title span{
+    .hero-media{
+      position:relative;
+      min-height:340px;
+      overflow:hidden;
+    }
+    .hero-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.02);
+    }
+    .hero-media:after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(90deg, rgba(11,12,16,.70), rgba(11,12,16,.15));
+      pointer-events:none;
+    }
+
+    .hero-content{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:10px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12px;
+      width:max-content;
+    }
+    .hero-title{
+      margin:0;
+      font-size:34px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+      font-weight:950;
+    }
+    .hero-title .accent{
       background:linear-gradient(90deg,var(--accent),var(--accent2));
       -webkit-background-clip:text;
+      background-clip:text;
       color:transparent;
     }
-    .hero-p{color:var(--muted);font-size:14px;line-height:1.5}
+    .hero-p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+      max-width:68ch;
+    }
+    .hero-actions{
+      margin-top:8px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
     section{padding:18px 0}
-    .section-title h2{margin:0;font-size:18px}
+    .section-title{margin:10px 0 12px}
+    .section-title h2{margin:0;font-size:18px;letter-spacing:-.2px}
     .grid{
       display:grid;
       grid-template-columns:repeat(3,1fr);
@@ -99,103 +211,170 @@
       border-radius:var(--r);
       padding:16px;
     }
+    .tile h3{margin:0 0 8px;font-size:14px}
+    .tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+
+    .cta{
+      margin-top:12px;
+      padding:16px;
+      border-radius:var(--r);
+      border:1px solid rgba(134,247,208,.28);
+      background:linear-gradient(135deg, rgba(134,247,208,.10), rgba(122,167,255,.08));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .cta h3{margin:0;font-size:14px}
+    .cta p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
     footer{
+      margin-top:18px;
       padding:22px 0 90px;
       border-top:1px solid var(--line);
       text-align:center;
       font-size:12px;
       color:var(--muted);
     }
+    footer a{color:var(--text);text-decoration:underline}
+
     .wa-float{
       position:fixed;
       right:16px;
       bottom:16px;
+      z-index:60;
+      display:flex;
+      align-items:center;
+      justify-content:center;
       width:58px;
       height:58px;
-      z-index:60;
+      border-radius:999px;
+      background:transparent;
+      border:none;
+      padding:0;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
     }
-    .wa-float img{width:100%;height:100%}
+    .wa-float img{
+      width:58px;
+      height:58px;
+      display:block;
+      border-radius:999px;
+      box-shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+
+    @media(max-width:980px){
+      .hero-card{grid-template-columns:1fr}
+      .hero-media:after{background:linear-gradient(180deg, rgba(11,12,16,.18), rgba(11,12,16,.70))}
+      .hero-content{padding:18px}
+    }
     @media(max-width:768px){
       .grid{grid-template-columns:1fr}
-      .hero-title{font-size:26px}
+      .hero-title{font-size:28px}
     }
   </style>
-</head><!-- ===================== PARTE 2 / BODY ===================== -->
-<body>
+</head>
 
+<body>
   <div class="topbar">
     <div class="wrap">
       <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark"></div>
-          <div>
-            <div class="brand-title">Dra. Andrea Parisi</div>
-            <div class="brand-sub">Salud · Estetica · Bienestar</div>
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="https://iili.io/qdzHrhv.jpg" alt="" />
           </div>
-        </div>
-        <a class="btn btn-primary" href="https://wa.me/3416935097" target="_blank">WhatsApp</a>
+          <div class="brand-text">
+            <div class="brand-title">Dra. Andrea Parisi</div>
+            <div class="brand-sub">Salud · Estetica · Bienestar | Rosario</div>
+          </div>
+        </a>
+
+        <a class="btn btn-primary" href="https://wa.me/3416935097?text=Hola%20Dra.%20Andrea%2C%20quisiera%20consultar%20por%20turno%20para%20depilacion%20laser.%20Me%20decis%20disponibilidad%3F" target="_blank" rel="noopener">
+          Consultar por WhatsApp
+        </a>
       </div>
     </div>
   </div>
 
-  <header class="hero">
+  <header class="hero" id="inicio">
     <div class="wrap">
       <div class="hero-card">
-        <h1 class="hero-title">Depilacion laser <span>medica</span> en Rosario</h1>
-        <p class="hero-p">
-          Turnos y consultas por WhatsApp. Informacion clara, cuidados y atencion profesional.
-        </p>
-        <a class="btn btn-primary" href="https://wa.me/3416935097" target="_blank">Pedir turno</a>
+        <div class="hero-media" aria-label="Imagen principal">
+          <img src="https://iili.io/qdzHrhv.jpg" alt="Dra. Andrea Parisi" />
+        </div>
+
+        <div class="hero-content">
+          <div class="badge">Medica · Depilacion laser medica</div>
+          <h1 class="hero-title">Depilacion laser <span class="accent">medica</span> en Rosario</h1>
+          <p class="hero-p">Turnos y consultas por WhatsApp. Informacion clara, cuidados pre y post, y respuesta rapida para que reserves sin vueltas.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/3416935097?text=Hola%20Dra.%20Andrea%2C%20quisiera%20coordinar%20turno%20para%20depilacion%20laser.%20Zona%3A%20____%20.%20Disponibilidad%3A%20____" target="_blank" rel="noopener">Pedir turno</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+            <a class="btn" href="#ubicacion">Ubicacion</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <section>
+  <section id="servicios">
     <div class="wrap">
       <div class="section-title">
         <h2>Servicios</h2>
       </div>
+
       <div class="grid">
         <div class="tile">
           <h3>Depilacion laser medica</h3>
-          <p>Evaluacion y tratamiento segun tipo de piel y zona.</p>
+          <p>Evaluacion y plan por sesiones segun tipo de piel y zona.</p>
         </div>
         <div class="tile">
           <h3>Diagnostico por imagenes</h3>
-          <p>Consultas y orientacion profesional.</p>
+          <p>Consultas y orientacion profesional segun necesidad.</p>
         </div>
         <div class="tile">
           <h3>Salud y bienestar</h3>
           <p>Enfoque integral y acompanamiento.</p>
         </div>
       </div>
+
+      <div class="cta" role="region" aria-label="CTA WhatsApp">
+        <div>
+          <h3>Listo para consultar?</h3>
+          <p>Te respondo por WhatsApp y coordinamos turno.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/3416935097?text=Hola%20Dra.%20Andrea%2C%20quisiera%20consultar%20por%20depilacion%20laser%20medica.%20Me%20orientas%3F" target="_blank" rel="noopener">Escribir ahora</a>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section id="ubicacion">
     <div class="wrap">
       <div class="section-title">
         <h2>Ubicacion</h2>
       </div>
-      <p>Ocampo 1620, Rosario</p>
-      <a class="btn" href="https://www.google.com/maps?q=Ocampo+1620+Rosario" target="_blank">Ver en Google Maps</a>
+      <p style="color:var(--muted);margin:0 0 10px">Ocampo 1620, Rosario</p>
+      <a class="btn" href="https://www.google.com/maps?q=Ocampo+1620+Rosario" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      © <span id="y"></span> Dra. Andrea Parisi<br/>
-      Creado y diseñado por <a href="https://ciborg347.onrender.com" target="_blank">Ciborg 347</a>
+      © <span id="y"></span> Dra. Andrea Parisi
+      <div style="margin-top:8px">
+        Creado y diseñado por <a href="https://ciborg347.onrender.com" target="_blank" rel="noopener">Ciborg 347</a>
+      </div>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/3416935097" target="_blank">
+  <a class="wa-float" href="https://wa.me/3416935097?text=Hola%20Dra.%20Andrea%2C%20quisiera%20consultar%20por%20turno%20para%20depilacion%20laser.%20Me%20decis%20disponibilidad%3F" target="_blank" rel="noopener" aria-label="WhatsApp">
     <img src="https://iili.io/fm1NjzQ.jpg" alt="WhatsApp" />
   </a>
 
   <script>
-    document.getElementById("y").textContent=new Date().getFullYear();
+    document.getElementById("y").textContent = new Date().getFullYear();
   </script>
-
 </body>
 </html>
