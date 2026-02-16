@@ -1,0 +1,201 @@
+<!-- ===================== PARTE 1 / HEAD + ESTILOS ===================== -->
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dra. Andrea Parisi | Depilacion laser medica | Rosario</title>
+  <meta name="description" content="Depilacion laser medica en Rosario. Turnos y consultas por WhatsApp." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dra. Andrea Parisi | Depilacion laser medica | Rosario" />
+  <meta property="og:description" content="Depilacion laser medica en Rosario. Turnos y consultas por WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#121420;
+      --text:#eef1ff;
+      --muted:#b9c0da;
+      --line:rgba(255,255,255,.10);
+      --accent:#86f7d0;
+      --accent2:#7aa7ff;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+      --r:18px;
+      --max:1120px;
+      --pad:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,Arial,sans-serif;
+      background:
+        radial-gradient(900px 520px at 18% 8%, rgba(122,167,255,.18), transparent 60%),
+        radial-gradient(880px 520px at 82% 16%, rgba(134,247,208,.14), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+    .topbar{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:blur(14px);
+      background:rgba(11,12,16,.62);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{
+      width:40px;height:40px;border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+    }
+    .brand-title{font-weight:800;font-size:15px}
+    .brand-sub{font-size:12px;color:var(--muted)}
+    .btn{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      font-weight:700;
+      font-size:13px;
+    }
+    .btn-primary{
+      border-color:rgba(134,247,208,.35);
+      background:linear-gradient(135deg, rgba(134,247,208,.18), rgba(122,167,255,.18));
+    }
+    .hero{padding:40px 0}
+    .hero-card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--r);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .hero-title{font-size:32px;font-weight:900;margin:0 0 12px}
+    .hero-title span{
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .hero-p{color:var(--muted);font-size:14px;line-height:1.5}
+    section{padding:18px 0}
+    .section-title h2{margin:0;font-size:18px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .tile{
+      background:rgba(255,255,255,.035);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--r);
+      padding:16px;
+    }
+    footer{
+      padding:22px 0 90px;
+      border-top:1px solid var(--line);
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .wa-float{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      width:58px;
+      height:58px;
+      z-index:60;
+    }
+    .wa-float img{width:100%;height:100%}
+    @media(max-width:768px){
+      .grid{grid-template-columns:1fr}
+      .hero-title{font-size:26px}
+    }
+  </style>
+</head><!-- ===================== PARTE 2 / BODY ===================== -->
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div>
+            <div class="brand-title">Dra. Andrea Parisi</div>
+            <div class="brand-sub">Salud · Estetica · Bienestar</div>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/3416935097" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <h1 class="hero-title">Depilacion laser <span>medica</span> en Rosario</h1>
+        <p class="hero-p">
+          Turnos y consultas por WhatsApp. Informacion clara, cuidados y atencion profesional.
+        </p>
+        <a class="btn btn-primary" href="https://wa.me/3416935097" target="_blank">Pedir turno</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Servicios</h2>
+      </div>
+      <div class="grid">
+        <div class="tile">
+          <h3>Depilacion laser medica</h3>
+          <p>Evaluacion y tratamiento segun tipo de piel y zona.</p>
+        </div>
+        <div class="tile">
+          <h3>Diagnostico por imagenes</h3>
+          <p>Consultas y orientacion profesional.</p>
+        </div>
+        <div class="tile">
+          <h3>Salud y bienestar</h3>
+          <p>Enfoque integral y acompanamiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Ubicacion</h2>
+      </div>
+      <p>Ocampo 1620, Rosario</p>
+      <a class="btn" href="https://www.google.com/maps?q=Ocampo+1620+Rosario" target="_blank">Ver en Google Maps</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © <span id="y"></span> Dra. Andrea Parisi<br/>
+      Creado y diseñado por <a href="https://ciborg347.onrender.com" target="_blank">Ciborg 347</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/3416935097" target="_blank">
+    <img src="https://iili.io/fm1NjzQ.jpg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    document.getElementById("y").textContent=new Date().getFullYear();
+  </script>
+
+</body>
+</html>
